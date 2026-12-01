@@ -1,0 +1,1502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>城院文化宣讲队 — CY Guides</title>
+<meta name="description" content="城院文化宣讲队 2026 纳新：认识我们的成员与活动，扫码加入纳新群，一起讲述城院故事。" />
+<link rel="icon" type="image/png" href="images/82e817b3720d341619d7e6f6481fca73.png" />
+<link rel="preconnect" href="https://fonts.loli.net" />
+<link rel="preconnect" href="https://gstatic.loli.net" crossorigin />
+<link href="https://fonts.loli.net/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,400&family=Noto+Serif+SC:wght@300;400;500;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<!-- 动效库：GSAP + ScrollTrigger（本地加载，免国外CDN；断网自动降级到原生淡入） -->
+<script defer src="lib/gsap.min.js"></script>
+<script defer src="lib/ScrollTrigger.min.js"></script>
+<style>
+  :root{
+    --ink:#161412;          /* 近黑的墨色 */
+    --paper:#f4f1ea;        /* 暖白纸张 */
+    --paper-2:#ebe7dd;      /* 略深纸张 */
+    --grey:#8c877d;         /* 石灰灰 caption */
+    --line:#d6d0c4;         /* 细分割线 */
+    --accent:#c8402e;       /* 朱砂红 一抹亮色 */
+    --serif:"Fraunces", Georgia, serif;
+    --han:"Noto Serif SC", serif;
+    --mono:"Space Mono", ui-monospace, monospace;
+    --ease:cubic-bezier(.19,1,.22,1);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--han);
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+    line-height:1.5;
+  }
+
+  /* 纸张纹理 —— 极细噪点，营造印刷感 */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    pointer-events:none;z-index:9999;
+    opacity:.04;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  ::selection{background:var(--accent);color:var(--paper)}
+
+  .wrap{max-width:1320px;margin:0 auto;padding:0 40px}
+
+  /* ── 顶部导航 ─────────────────────────── */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:26px 0;
+    transition:padding .5s var(--ease),background .5s var(--ease),box-shadow .5s var(--ease);
+  }
+  header.shrunk{
+    padding:14px 0;
+    background:rgba(244,241,234,.82);
+    backdrop-filter:saturate(140%) blur(10px);
+    -webkit-backdrop-filter:saturate(140%) blur(10px);
+    box-shadow:0 1px 0 var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .brand{
+    font-family:var(--serif);
+    font-weight:600;font-size:19px;letter-spacing:.02em;
+    display:flex;align-items:center;gap:10px;
+    text-decoration:none;color:var(--ink);
+  }
+  .brand .mark{width:26px;height:26px;object-fit:contain;flex:0 0 auto}
+  .brand .zh{font-family:var(--han);font-weight:500;font-size:13px;color:var(--grey);letter-spacing:.15em}
+  nav.links{display:flex;gap:34px;align-items:center}
+  nav.links a{
+    text-decoration:none;color:var(--ink);
+    font-size:13.5px;letter-spacing:.04em;font-weight:400;
+    position:relative;padding:2px 0;
+    transition:color .4s var(--ease);
+  }
+  nav.links a::after{
+    content:"";position:absolute;left:0;bottom:-2px;
+    width:100%;height:1px;background:var(--accent);
+    transform:scaleX(0);transform-origin:right;
+    transition:transform .5s var(--ease);
+  }
+  nav.links a:hover::after{transform:scaleX(1);transform-origin:left}
+  nav.links a.active{color:var(--accent)}
+  nav.links a.active::after{transform:scaleX(1);transform-origin:left}
+
+  /* 音乐开关 */
+  .music{
+    width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--line);
+    background:transparent;cursor:pointer;
+    display:grid;place-items:center;position:relative;
+    color:var(--ink);transition:border-color .4s var(--ease),color .4s var(--ease);
+    flex:0 0 auto;
+  }
+  .music svg{width:17px;height:17px}
+  .music .bars{display:flex;gap:2px;align-items:flex-end;height:14px}
+  .music .bars span{width:2px;background:currentColor;height:4px;border-radius:2px}
+  .music.on{border-color:var(--accent);color:var(--accent)}
+  .music.on .bars span{animation:eq .9s var(--ease) infinite alternate}
+  .music.on .bars span:nth-child(2){animation-delay:.15s}
+  .music.on .bars span:nth-child(3){animation-delay:.3s}
+  .music.on .bars span:nth-child(4){animation-delay:.45s}
+  @keyframes eq{from{height:3px}to{height:14px}}
+  /* 呼吸波纹 */
+  .music.on::before,.music.on::after{
+    content:"";position:absolute;inset:0;border-radius:50%;
+    border:1px solid var(--accent);
+    animation:ripple 2.2s var(--ease) infinite;
+  }
+  .music.on::after{animation-delay:1.1s}
+  @keyframes ripple{
+    0%{transform:scale(1);opacity:.6}
+    100%{transform:scale(1.9);opacity:0}
+  }
+
+  /* ── 通用区块排版 ─────────────────────── */
+  section{position:relative}
+  .sec{padding:120px 0;border-top:1px solid var(--line)}
+  .sec-head{
+    display:flex;justify-content:space-between;align-items:baseline;
+    margin-bottom:56px;flex-wrap:wrap;gap:14px;
+  }
+  .sec-head .tag{
+    font-size:12px;letter-spacing:.2em;color:var(--grey);
+    text-transform:uppercase;display:flex;align-items:center;gap:14px;
+  }
+  .sec-head .tag .num{font-family:var(--serif);font-style:italic;color:var(--accent);font-weight:600;font-size:15px}
+  h2.title{
+    font-family:var(--serif);font-weight:300;
+    font-size:clamp(34px,6vw,72px);line-height:1.02;letter-spacing:-.02em;
+  }
+  h2.title em{font-style:italic;font-weight:400;color:var(--accent)}
+  /* —— 标题下划线揭示：进视口时朱砂线从左展开（参考 shuchenglin.cn 的 scaleX 手法） —— */
+  .sec-head .title{position:relative;display:inline-block}
+  .sec-head .title::after{
+    content:"";position:absolute;left:0;bottom:-.14em;
+    width:100%;height:2px;background:var(--accent);
+    transform:scaleX(0);transform-origin:left;
+    transition:transform 1s .35s cubic-bezier(.18,.62,.18,1);
+  }
+  .sec-head.reveal.in .title::after{transform:scaleX(1)}
+  html.no-fx .sec-head .title::after,
+  html.reduce .sec-head .title::after{transform:scaleX(1);transition:none}
+  .lede{
+    font-size:clamp(17px,2vw,21px);line-height:1.85;max-width:760px;color:var(--ink);
+  }
+  .lede .hi{color:var(--accent);font-weight:500;box-shadow:inset 0 -0.4em 0 rgba(200,64,46,.12)}
+  .caption{font-size:12px;color:var(--grey);letter-spacing:.06em}
+
+  /* ── HERO ─────────────────────────────── */
+  .hero{
+    min-height:100vh;position:relative;
+    display:flex;flex-direction:column;justify-content:center;
+    padding-top:120px;padding-bottom:80px;
+  }
+  .hero .grid-hint{
+    position:absolute;inset:0;pointer-events:none;
+    max-width:1320px;margin:0 auto;left:0;right:0;padding:0 40px;
+    display:grid;grid-template-columns:repeat(12,1fr);gap:0;
+    opacity:.85;
+  }
+  .hero .grid-hint span{border-left:1px solid var(--line);position:relative;overflow:hidden}
+  .hero .grid-hint span:last-child{border-right:1px solid var(--line)}
+  /* 竖线动效：一道朱砂光柱沿每条线上下流动，逐列错开 */
+  .hero .grid-hint span::before{
+    content:"";position:absolute;left:-2px;top:-45%;width:3px;height:45%;
+    background:linear-gradient(to bottom,transparent,var(--accent) 55%,#ff7a5c,transparent);
+    box-shadow:0 0 10px 1px rgba(200,64,46,.7);border-radius:3px;
+    opacity:.9;animation:lineFlow 4s linear infinite;
+  }
+  .hero .grid-hint span:nth-child(2)::before{animation-delay:.5s}
+  .hero .grid-hint span:nth-child(3)::before{animation-delay:1s}
+  .hero .grid-hint span:nth-child(4)::before{animation-delay:1.5s}
+  .hero .grid-hint span:nth-child(5)::before{animation-delay:2s}
+  .hero .grid-hint span:nth-child(6)::before{animation-delay:2.5s}
+  .hero .grid-hint span:nth-child(7)::before{animation-delay:3s}
+  .hero .grid-hint span:nth-child(8)::before{animation-delay:3.5s}
+  .hero .grid-hint span:nth-child(9)::before{animation-delay:4s}
+  .hero .grid-hint span:nth-child(10)::before{animation-delay:4.5s}
+  .hero .grid-hint span:nth-child(11)::before{animation-delay:5s}
+  .hero .grid-hint span:nth-child(12)::before{animation-delay:2.2s}
+  @keyframes lineFlow{0%{top:-45%;opacity:0}12%{opacity:.9}88%{opacity:.9}100%{top:100%;opacity:0}}
+  html.reduce .hero .grid-hint span::before{animation:none;display:none}
+
+  .kicker{
+    display:flex;align-items:center;gap:16px;
+    font-size:12px;letter-spacing:.22em;color:var(--grey);
+    text-transform:uppercase;margin-bottom:34px;
+  }
+  .kicker .num{font-family:var(--serif);color:var(--accent);font-weight:600;font-style:italic}
+  .kicker .rule{flex:0 0 60px;height:1px;background:var(--line)}
+
+  /* 三问句 */
+  .questions{
+    display:flex;flex-direction:column;gap:10px;margin-bottom:34px;max-width:720px;
+  }
+  .questions p{
+    font-family:var(--han);font-weight:300;
+    font-size:clamp(15px,2vw,19px);line-height:1.55;color:var(--grey);
+  }
+  .questions p .q{color:var(--accent);font-family:var(--serif);font-style:italic;margin-right:8px}
+
+  h1.display{
+    font-family:var(--serif);
+    font-weight:300;
+    font-size:clamp(44px,10vw,150px);
+    line-height:.94;
+    letter-spacing:-.02em;
+    color:var(--ink);
+  }
+  h1.display .line{display:block;overflow:hidden}
+  h1.display em{font-style:italic;font-weight:400;color:var(--accent)}
+  h1.display .thin{font-weight:300}
+
+  .hero-lower{
+    display:flex;justify-content:space-between;align-items:flex-end;
+    margin-top:52px;gap:48px;flex-wrap:wrap;
+  }
+  .mission{max-width:460px}
+  .mission .zh{
+    font-family:var(--han);font-weight:400;
+    font-size:clamp(16px,2vw,20px);line-height:1.75;color:var(--ink);
+  }
+  .mission .zh .hi{color:var(--accent);font-weight:500;box-shadow:inset 0 -0.4em 0 rgba(200,64,46,.12)}
+  .mission .cap{
+    font-size:12px;color:var(--grey);letter-spacing:.05em;
+    margin-top:18px;padding-top:14px;border-top:1px solid var(--line);max-width:400px;
+  }
+
+  .cta-col{display:flex;flex-direction:column;align-items:flex-end;gap:20px}
+  .cta{
+    display:inline-flex;align-items:center;gap:14px;
+    background:var(--ink);color:var(--paper);text-decoration:none;
+    padding:20px 30px;border-radius:2px;
+    font-family:var(--han);font-weight:500;font-size:15px;letter-spacing:.08em;
+    position:relative;overflow:hidden;transition:color .5s var(--ease);
+  }
+  .cta .en{font-family:var(--serif);font-style:italic;font-size:13px;opacity:.7}
+  .cta .arrow{transition:transform .5s var(--ease)}
+  .cta::before{
+    content:"";position:absolute;inset:0;background:var(--accent);
+    transform:translateY(101%);transition:transform .55s var(--ease);z-index:-1;
+  }
+  .cta:hover::before{transform:translateY(0)}
+  .cta:hover .arrow{transform:translate(5px,-5px)}
+  .cta-note{font-size:11.5px;color:var(--grey);letter-spacing:.14em;text-transform:uppercase}
+
+  /* scroll indicator */
+  .scroll-ind{
+    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    font-size:10.5px;letter-spacing:.3em;color:var(--grey);text-transform:uppercase;
+  }
+  .scroll-ind .track{width:1px;height:52px;background:var(--line);position:relative;overflow:hidden}
+  .scroll-ind .track::after{
+    content:"";position:absolute;top:0;left:0;width:100%;height:40%;
+    background:var(--accent);animation:drop 2.1s var(--ease) infinite;
+  }
+  @keyframes drop{0%{transform:translateY(-100%)}60%,100%{transform:translateY(300%)}}
+
+  /* ── 我们是谁 ─────────────────────────── */
+  .who-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:start}
+  .who-grid .col p{font-size:16px;line-height:1.95;color:var(--ink)}
+  .who-grid .col p + p{margin-top:22px}
+  .who-grid .col .drop::first-letter{
+    font-family:var(--serif);font-size:2.6em;font-weight:400;float:left;
+    line-height:.8;margin:6px 12px 0 0;color:var(--accent);
+  }
+  .who-aside{border-left:1px solid var(--line);padding-left:40px}
+  .who-aside .stat + .stat{margin-top:34px;padding-top:34px;border-top:1px solid var(--line)}
+  .who-aside .stat .big{font-family:var(--serif);font-weight:300;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.02em}
+  .who-aside .stat .big em{font-style:italic;color:var(--accent)}
+  .who-aside .stat .lbl{font-size:12.5px;color:var(--grey);letter-spacing:.08em;margin-top:12px;line-height:1.6}
+  /* 我们是谁 · 左下配图 */
+  .who-photo{margin-top:38px;position:relative;overflow:hidden;border:1px solid var(--line)}
+  .who-photo img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+  .who-photo:hover img{transform:scale(1.04)}
+  .who-photo figcaption{
+    position:absolute;left:14px;bottom:12px;z-index:2;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--paper);mix-blend-mode:difference;
+  }
+
+  /* ── 城院之窗 ─────────────────────────── */
+  .window-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center}
+  .window-txt .lede{margin-bottom:26px}
+  .window-txt .home{
+    font-family:var(--serif);font-style:italic;font-size:clamp(22px,3vw,34px);
+    color:var(--accent);font-weight:400;
+  }
+  /* 通用：占位块内放真实照片时铺满裁切 */
+  .ph>img,.gph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;display:block}
+  .lead-card .face>img,.elder-card .face>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+  .lead-card .face.has-img,.elder-card .face.has-img{font-size:0}
+  .lead-card .face.has-img .role-badge,.elder-card .face.has-img .laurel{z-index:3}
+  .mcard .avatar.has-img{background:none!important}
+  .mcard .avatar>img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+
+  /* CSS 占位图 —— 展厅内景 */  .ph{
+    position:relative;overflow:hidden;border:1px solid var(--line);
+    background:var(--paper-2);
+  }
+  .ph .ph-cap{
+    position:absolute;left:14px;bottom:12px;z-index:3;
+    font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--paper);
+    mix-blend-mode:difference;
+  }
+  .ph .ph-idx{
+    position:absolute;right:14px;top:12px;z-index:3;
+    font-family:var(--serif);font-style:italic;font-size:14px;color:var(--paper);
+    mix-blend-mode:difference;
+  }
+  .ph-hall{
+    aspect-ratio:4/3;
+    background:
+      linear-gradient(115deg, rgba(200,64,46,.14), transparent 60%),
+      repeating-linear-gradient(90deg, var(--paper-2) 0 38px, #e2ddd1 38px 39px),
+      linear-gradient(180deg,#efe9dd,#ded7c8);
+  }
+  .ph-hall::before{
+    content:"";position:absolute;inset:0;
+    background:
+      linear-gradient(180deg, transparent 55%, rgba(22,20,18,.10)),
+      radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.5), transparent 60%);
+  }
+  .ph-hall::after{
+    content:"";position:absolute;left:8%;right:8%;top:22%;height:46%;
+    border:1px solid rgba(22,20,18,.18);
+    background:linear-gradient(135deg,rgba(200,64,46,.12),rgba(22,20,18,.05));
+    box-shadow:22% 0 0 -1px rgba(22,20,18,.06);
+  }
+
+  /* ── 活动风采 / 团建 ──────────────────── */
+  .travel-head{margin-bottom:44px}
+  .travel-head .en-big{
+    font-family:var(--serif);font-weight:300;font-style:italic;
+    font-size:clamp(40px,8vw,110px);line-height:.95;letter-spacing:-.02em;color:var(--ink);
+  }
+  .travel-head .en-big span{color:var(--accent)}
+  .travel-head .zh-sub{font-size:clamp(16px,2vw,20px);color:var(--grey);margin-top:14px;letter-spacing:.04em}
+  .travel-body{
+    font-size:clamp(15px,1.8vw,18px);line-height:2;max-width:820px;color:var(--ink);margin-bottom:50px;
+  }
+  .travel-body .cheer{font-family:var(--serif);font-style:italic;color:var(--accent)}
+  .gallery{
+    display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:170px;gap:14px;
+  }
+  .gph{position:relative;overflow:hidden;border:1px solid var(--line);cursor:default;transition:transform .55s var(--ease)}
+  .gph:hover{transform:translateY(-6px)}
+  .gph .ph-cap,.gph .ph-idx{position:absolute;z-index:3;mix-blend-mode:difference;color:var(--paper)}
+  .gph .ph-cap{left:12px;bottom:10px;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase}
+  .gph .ph-idx{right:12px;top:10px;font-family:var(--serif);font-style:italic;font-size:13px}
+  .gph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(22,20,18,.14))}
+  .g1{grid-column:span 3;grid-row:span 2;background:linear-gradient(140deg,#e7cfc6,#cf9f92)}
+  .g2{grid-column:span 3;background:linear-gradient(140deg,#dfe0cf,#b2b596)}
+  .g3{grid-column:span 2;background:linear-gradient(140deg,#e9d9c2,#d0b489)}
+  .g4{grid-column:span 1;background:linear-gradient(140deg,#d7c3bd,#a98a80)}
+  .g5{grid-column:span 3;background:linear-gradient(140deg,#cdd6d8,#94a7ad)}
+  .g6{grid-column:span 3;background:linear-gradient(140deg,#e6cdc7,#c99a8c)}
+
+  /* ── 成员 ─────────────────────────────── */
+  .lead-block{display:grid;grid-template-columns:repeat(2,1fr);gap:26px;margin-bottom:80px}
+  .lead-card{
+    border:1px solid var(--line);background:var(--paper);
+    display:grid;grid-template-columns:150px 1fr;gap:0;overflow:hidden;
+    transition:background .5s var(--ease);
+  }
+  .lead-card:hover{background:var(--paper-2)}
+  .lead-card .face{
+    position:relative;display:grid;place-items:center;
+    border-right:1px solid var(--line);
+    font-family:var(--serif);font-size:56px;font-weight:300;color:var(--paper);
+  }
+  .lead-card .face .role-badge{
+    position:absolute;left:10px;top:10px;font-family:var(--han);
+    font-size:10px;letter-spacing:.12em;color:var(--paper);font-weight:500;
+    background:rgba(22,20,18,.62);padding:4px 9px;border-radius:20px;
+    backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  }
+  .lead-card .body{padding:30px 32px}
+  .lead-card .name{font-family:var(--han);font-weight:500;font-size:26px;letter-spacing:.02em}
+  .lead-card .meta{font-size:12.5px;color:var(--grey);letter-spacing:.08em;margin-top:6px}
+  .lead-card .meta .cls{color:var(--accent)}
+  .lead-card .bio{font-size:14px;line-height:1.9;color:var(--ink);margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+
+  /* 面孔渐变（现任） */
+  .face-a{background:linear-gradient(135deg,#c8402e,#7d241a)}
+  .face-b{background:linear-gradient(135deg,#3a3f4a,#6a7180)}
+  .face-c{background:linear-gradient(135deg,#4a6b52,#2c4033)}
+  .face-d{background:linear-gradient(135deg,#8a6a3a,#5a4322)}
+  /* 王晨骅照片视角右移，露出头和身子 */
+  .face-e2 img{object-position:72% center}
+
+  /* 长老团 —— 荣誉深色调 */
+  .elders-wrap{
+    background:var(--ink);color:var(--paper);
+    margin:0 -40px;padding:96px 40px;position:relative;overflow:hidden;
+  }
+  .elders-inner{max-width:1320px;margin:0 auto}
+  .elders-wrap .sec-head .tag{color:#a49e93}
+  .elders-wrap .sec-head .tag .num{color:#e8a99c}
+  .elders-wrap h2.title{color:var(--paper)}
+  .elders-wrap h2.title em{color:#e8a99c}
+  .elders-note{font-size:13px;color:#9d978c;letter-spacing:.12em;margin-top:14px}
+  .elders{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:52px}
+  .elder-card{
+    border:1px solid rgba(244,241,234,.14);background:rgba(244,241,234,.03);
+    display:grid;grid-template-columns:120px 1fr;overflow:hidden;
+    transition:background .5s var(--ease),border-color .5s var(--ease);
+  }
+  .elder-card:hover{background:rgba(244,241,234,.06);border-color:rgba(232,169,156,.4)}
+  .elder-card .face{
+    position:relative;display:grid;place-items:center;
+    border-right:1px solid rgba(244,241,234,.14);
+    font-family:var(--serif);font-size:44px;font-weight:300;color:var(--paper);
+  }
+  .face-e1{background:linear-gradient(135deg,#4a3f38,#2a2420)}
+  .face-e2{background:linear-gradient(135deg,#3a3a42,#26262c)}
+  .elder-card .face .laurel{position:absolute;bottom:10px;left:10px;font-size:11px;color:#f4d9d0;
+    background:rgba(22,20,18,.62);padding:4px 9px;border-radius:20px;letter-spacing:.12em;
+    backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .elder-card .body{padding:26px 28px}
+  .elder-card .name{font-family:var(--han);font-weight:500;font-size:21px}
+  .elder-card .name .honor{font-family:var(--serif);font-style:italic;font-size:13px;color:#e8a99c;margin-left:10px}
+  .elder-card .meta{font-size:12px;color:#9d978c;letter-spacing:.08em;margin-top:6px}
+  .elder-card .bio{font-size:13.5px;line-height:1.9;color:#cfc9bd;margin-top:16px;padding-top:16px;border-top:1px solid rgba(244,241,234,.14)}
+  .elder-card.tbd .body{display:flex;flex-direction:column;justify-content:center}
+  .elder-card.tbd .name{color:#8a8479}
+  .elder-card.tbd .tbd-note{font-size:12.5px;color:#8a8479;letter-spacing:.1em;margin-top:10px;font-style:italic}
+
+  /* 代表队员卡片网格 */
+  .members{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:1px;
+    background:var(--line);border:1px solid var(--line);
+  }
+  .mcard{
+    background:var(--paper);padding:30px 28px 32px;position:relative;
+    display:flex;flex-direction:column;gap:16px;min-height:250px;
+    transition:background .5s var(--ease);overflow:hidden;
+  }
+  .mcard::before{
+    content:"";position:absolute;left:0;top:0;width:100%;height:2px;
+    background:var(--accent);transform:scaleX(0);transform-origin:left;
+    transition:transform .55s var(--ease);
+  }
+  .mcard:hover{background:var(--paper-2)}
+  .mcard:hover::before{transform:scaleX(1)}
+  .mcard .top{display:flex;align-items:center;gap:16px}
+  .mcard .avatar{
+    width:52px;height:52px;border-radius:50%;flex:0 0 auto;
+    display:grid;place-items:center;color:var(--paper);
+    font-family:var(--serif);font-size:22px;font-weight:400;
+    transition:transform .55s var(--ease);
+  }
+  .mcard:hover .avatar{transform:rotate(-6deg) scale(1.06)}
+  .mcard .who .nm{font-family:var(--han);font-weight:500;font-size:18px}
+  .mcard .who .cl{font-size:12px;color:var(--accent);letter-spacing:.06em;margin-top:3px}
+  .mcard .quote{font-size:13.5px;line-height:1.85;color:var(--grey);margin-top:auto}
+  .mcard .quote::before{content:"“";font-family:var(--serif);color:var(--accent);font-size:18px;margin-right:2px}
+  .mcard .quote::after{content:"”";font-family:var(--serif);color:var(--accent);font-size:18px}
+  .mcard .en-tag{font-family:var(--serif);font-style:italic;font-size:12px;color:var(--line)}
+
+  /* ── 加入我们 ─────────────────────────── */
+  .join-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+  .join-txt .lede{margin-bottom:30px}
+  .perks{list-style:none;display:flex;flex-direction:column}
+  .perks li{
+    display:flex;gap:22px;padding:24px 0;border-top:1px solid var(--line);align-items:flex-start;
+  }
+  .perks li:last-child{border-bottom:1px solid var(--line)}
+  .perks li .n{font-family:var(--serif);font-style:italic;color:var(--accent);font-size:18px;flex:0 0 34px}
+  .perks li .t{font-size:15.5px;line-height:1.7}
+  .perks li.perk-hi{background:linear-gradient(90deg,rgba(200,64,46,.09),transparent);border-radius:8px;padding-left:12px}
+  .perks li.perk-hi .t b{color:var(--accent);font-weight:700}
+  .perks li.perk-hi .n{color:var(--accent)}
+  .join-oneliner{
+    font-family:var(--serif);font-style:italic;font-size:clamp(20px,2.6vw,30px);
+    color:var(--accent);margin-top:34px;line-height:1.4;
+  }
+  /* 二维码占位 */
+  .qr-col{display:flex;flex-direction:column;align-items:center;gap:20px}
+  .qr{
+    width:230px;height:230px;background:var(--paper-2);
+    border:1px solid var(--line);position:relative;display:grid;place-items:center;
+  }
+  .qr::before{
+    content:"";position:absolute;inset:22px;
+    background-image:
+      linear-gradient(90deg,var(--ink) 2px,transparent 2px),
+      linear-gradient(0deg,var(--ink) 2px,transparent 2px);
+    background-size:20px 20px;opacity:.14;
+  }
+  .qr .corner{position:absolute;width:44px;height:44px;border:5px solid var(--ink);opacity:.7}
+  .qr .corner.tl{top:18px;left:18px;border-right:none;border-bottom:none}
+  .qr .corner.tr{top:18px;right:18px;border-left:none;border-bottom:none}
+  .qr .corner.bl{bottom:18px;left:18px;border-right:none;border-top:none}
+  .qr .qr-mid{
+    width:52px;height:52px;background:var(--accent);z-index:2;
+    display:grid;place-items:center;color:var(--paper);font-family:var(--serif);font-style:italic;font-size:22px;
+  }
+  .qr-label{font-size:13px;letter-spacing:.14em;color:var(--grey)}
+  .qr-label b{color:var(--accent);font-weight:500}
+
+  /* ── 页脚 ─────────────────────────────── */
+  footer{
+    border-top:1px solid var(--line);padding:80px 0 46px;
+  }
+  .foot-top{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;flex-wrap:wrap;margin-bottom:60px}
+  .foot-brand{font-family:var(--serif);font-weight:300;font-size:clamp(30px,5vw,58px);line-height:1;letter-spacing:-.01em}
+  .foot-brand em{font-style:italic;color:var(--accent)}
+  .foot-zh{font-size:14px;color:var(--grey);letter-spacing:.14em;margin-top:16px}
+  .foot-links{display:flex;flex-direction:column;gap:12px;text-align:right}
+  .foot-links a,.foot-links span{font-size:13px;color:var(--grey);letter-spacing:.08em;text-decoration:none;transition:color .4s var(--ease)}
+  .foot-links a:hover{color:var(--accent)}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-top:26px;border-top:1px solid var(--line);flex-wrap:wrap}
+  .foot-bottom span{font-size:11.5px;color:var(--grey);letter-spacing:.1em}
+  .foot-credit{margin-top:14px;font-size:10px;color:var(--grey);opacity:.55;letter-spacing:.06em}
+  .foot-credit .by{display:block;margin-bottom:8px;font-family:var(--serif);font-style:italic;
+    font-size:16px;font-weight:600;color:var(--accent);opacity:1;letter-spacing:.02em}
+
+  /* reveal 动效 */
+  .reveal{opacity:0;transform:translateY(34px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  /* 加载 staggered 动画 */
+  .rise{transform:translateY(110%);opacity:0}
+  .loaded .rise{animation:rise 1.1s var(--ease) forwards}
+  @keyframes rise{to{transform:translateY(0);opacity:1}}
+  .fade{opacity:0}
+  .loaded .fade{animation:fadein 1.2s var(--ease) forwards}
+  @keyframes fadein{to{opacity:1}}
+
+  /* 响应式 */
+  @media(max-width:980px){
+    .who-grid,.window-grid,.join-grid{grid-template-columns:1fr;gap:44px}
+    .who-aside{border-left:none;padding-left:0;border-top:1px solid var(--line);padding-top:40px}
+    .lead-block{grid-template-columns:1fr}
+    .elders{grid-template-columns:1fr}
+    .members{grid-template-columns:repeat(2,1fr)}
+    .gallery{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}
+    .g1,.g2,.g3,.g4,.g5,.g6{grid-column:span 1;grid-row:span 1}
+    .g1{grid-column:span 2}
+  }
+  @media(max-width:760px){
+    .wrap{padding:0 22px}
+    header{padding:18px 0}
+    header.shrunk{padding:12px 0}
+    nav.links{display:none}
+    .hero .grid-hint{display:none}
+    .sec{padding:80px 0}
+    .kicker{margin-bottom:24px}
+    .hero-lower{flex-direction:column;align-items:flex-start;margin-top:40px}
+    .cta-col{align-items:flex-start}
+    .scroll-ind{display:none}
+    .brand .zh{display:none}
+    .members{grid-template-columns:1fr}
+    /* 手机端：负责人 / 长老卡改上下堆叠，图片占满整宽、露出全貌 */
+    .lead-card{grid-template-columns:1fr}
+    .lead-card .face{
+      border-right:none;border-bottom:1px solid var(--line);
+      aspect-ratio:4/5;font-size:52px;
+    }
+    .lead-card .face>img{object-position:center 22%}
+    .elder-card{grid-template-columns:1fr}
+    .elder-card .face{
+      border-right:none;border-bottom:1px solid rgba(244,241,234,.14);
+      aspect-ratio:4/5;
+    }
+    .elder-card .face>img{object-position:center 22%}
+    .elder-card .face-e2>img{object-position:62% 18%}
+    .elders-wrap{margin:0 -22px;padding:70px 22px}
+    .foot-links{text-align:left}
+  }
+  @media(max-width:480px){
+    .wrap{padding:0 18px}
+    .members{grid-template-columns:1fr}
+    .gallery{grid-template-columns:1fr;grid-auto-rows:180px}
+    .g1{grid-column:span 1}
+    .lead-card .face{aspect-ratio:1/1}
+    .lead-card .role-badge{font-size:9px;padding:3px 7px}
+    .elder-card .face{aspect-ratio:1/1}
+    .foot-top{flex-direction:column;gap:24px}
+    .foot-bottom{flex-direction:column;gap:8px;align-items:flex-start}
+    .join-oneliner{font-size:22px}
+    .qr{width:180px;height:180px}
+  }
+  /* ══════════ 动效升级（开场仪式 / 逐字 / 圆点导航） ══════════ */
+
+  /* —— 逐字动画：拆出的每个字包在遮罩里上浮 —— */
+  .word-anim{display:inline-block}
+  .word-anim .ch{display:inline-block;will-change:transform,opacity}
+  /* JS 加载前先藏起要做逐字动画的标题，避免闪现（无 JS 时由 .no-fx 兜底显示） */
+  .fx-ready .anim-title .ch{opacity:0;transform:translateY(.9em) rotate(2deg)}
+
+  /* —— 开场加载仪式 —— */
+  .intro{
+    position:fixed;inset:0;z-index:1000;
+    background:var(--paper);color:var(--ink);
+    display:grid;place-items:center;
+    overflow:hidden;
+  }
+  .intro__lid{
+    position:absolute;left:0;right:0;height:calc(50% + 1px);
+    background:var(--paper-2);z-index:2;will-change:transform;
+    transition:transform .9s cubic-bezier(.7,0,.2,1);
+  }
+  .intro__lid--top{top:0;border-bottom:1px solid var(--line)}
+  .intro__lid--bot{bottom:0;border-top:1px solid var(--line)}
+  .intro__tag{
+    position:absolute;left:var(--intro-pad,40px);top:var(--intro-pad,40px);z-index:3;
+    font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey);
+  }
+  .intro__word{
+    position:relative;z-index:3;
+    font-family:var(--serif);font-weight:300;font-style:italic;
+    font-size:clamp(30px,6vw,68px);letter-spacing:-.01em;color:var(--ink);
+    text-align:center;line-height:1.1;
+  }
+  .intro__word em{font-style:normal;color:var(--accent)}
+  .intro__count{
+    position:absolute;right:var(--intro-pad,40px);bottom:calc(var(--intro-pad,40px) - .12em);z-index:3;
+    font-family:var(--mono);font-weight:700;
+    font-size:clamp(72px,15vw,200px);line-height:.9;
+    color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:-.02em;
+  }
+  .intro.done{pointer-events:none;opacity:0;transition:opacity .5s var(--ease) .35s}
+  .intro.done .intro__lid--top{transform:translateY(-100%)}
+  .intro.done .intro__lid--bot{transform:translateY(100%)}
+  .intro.done .intro__word,.intro.done .intro__count,.intro.done .intro__enter,.intro.done .intro__tag{opacity:0;transition:opacity .3s ease}
+  /* “点击进入”提示：计数跑完(.ready)后淡入呼吸 */
+  .intro__enter{
+    position:absolute;left:50%;bottom:calc(var(--intro-pad,40px) + 40px);
+    transform:translateX(-50%);z-index:3;
+    font-family:var(--mono);font-size:12px;letter-spacing:.28em;text-transform:uppercase;
+    color:var(--grey);white-space:nowrap;
+    opacity:0;transition:opacity .8s var(--ease);pointer-events:none;
+  }
+  .intro.ready .intro__enter{opacity:1;animation:enterPulse 2.4s var(--ease) infinite}
+  @keyframes enterPulse{0%,100%{opacity:.45}50%{opacity:1}}
+  /* 无 JS 的显示降级由 noscript 负责；进入页不再因动效偏好而跳过。 */
+  @media (max-width:640px){.intro{--intro-pad:24px}}
+
+  /* —— 右侧圆点导航 —— */
+  .dotnav{
+    position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:200;
+    display:flex;flex-direction:column;align-items:flex-end;gap:8px;
+    mix-blend-mode:difference;
+    opacity:0;transition:opacity .6s var(--ease);
+  }
+  .dotnav.on{opacity:1}
+  .dotnav a{
+    display:flex;align-items:center;gap:11px;padding:5px 2px;cursor:pointer;
+    color:#fff;text-decoration:none;
+  }
+  .dotnav .dn-dot{
+    flex:none;width:8px;height:8px;border:1px solid #fff;background:transparent;
+    transition:background .25s var(--ease),transform .25s var(--ease);
+  }
+  .dotnav .dn-label{
+    font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;
+    white-space:nowrap;opacity:0;transform:translateX(8px);
+    transition:opacity .3s var(--ease),transform .3s var(--ease);color:#fff;
+  }
+  .dotnav a:hover .dn-dot{transform:scale(1.5)}
+  .dotnav a:hover .dn-label,
+  .dotnav a.active .dn-label{opacity:1;transform:translateX(0)}
+  .dotnav a.active .dn-dot{background:#fff}
+  @media (max-width:900px){.dotnav{display:none}}
+
+  /* —— 磁吸光标 —— */
+  .cursor{
+    position:fixed;top:0;left:0;z-index:3000;pointer-events:none;
+    width:34px;height:34px;border:1px solid var(--accent);border-radius:50%;
+    transform:translate(-50%,-50%);will-change:transform;
+    mix-blend-mode:difference;
+    transition:width .3s var(--ease),height .3s var(--ease),background .3s var(--ease),border-color .3s var(--ease);
+  }
+  .cursor__dot{
+    position:fixed;top:0;left:0;z-index:3001;pointer-events:none;
+    width:5px;height:5px;border-radius:50%;background:var(--accent);
+    transform:translate(-50%,-50%);will-change:transform;
+  }
+  .cursor.is-hover{width:56px;height:56px;background:rgba(200,64,46,.12);border-color:var(--accent)}
+  html.no-cursor-fx .cursor,html.no-cursor-fx .cursor__dot{display:none}
+  @media (hover:none),(max-width:900px){.cursor,.cursor__dot{display:none}}
+  /* 有自定义光标时隐藏系统光标（桌面） */
+  @media (hover:hover) and (min-width:901px){html.cursor-on,html.cursor-on a,html.cursor-on button{cursor:none}}
+
+  /* —— 图片 hover：caption 滑入（团建图 & who-photo & 展厅） —— */
+  .gph .ph-cap,.ph-hall .ph-cap,.who-photo figcaption{transition:transform .5s var(--ease),opacity .5s var(--ease)}
+  .gph .ph-cap,.ph-hall .ph-cap,.who-photo figcaption{transform:translateY(120%);opacity:0}
+  .gph:hover .ph-cap,.ph-hall:hover .ph-cap,.who-photo:hover figcaption{transform:translateY(0);opacity:1}
+  /* 展厅编号 idx 常显，仅 caption 走滑入 */
+  .ph-hall .ph-idx{opacity:1}
+  /* 视差图放大高度，避免位移露边（仅绝对定位的展厅/团建图） */
+  .ph-hall img.parallax-ready,.gph img.parallax-ready{height:122%;top:-11%}
+  /* —— 文字 hover 交互 —— */
+  /* 强调词：hover 高亮扫入 + 轻微上浮 */
+  .hi,.drop .hi{position:relative;cursor:default;transition:color .35s var(--ease)}
+  .hi::after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:.5em;
+    background:var(--accent);opacity:.14;transform:scaleX(0);transform-origin:left;
+    transition:transform .45s var(--ease);z-index:-1}
+  .hi:hover::after{transform:scaleX(1)}
+  /* 章节标题 em：hover 斜体轻摆 */
+  .title em,.foot-brand em{display:inline-block;transition:transform .4s var(--ease),color .4s var(--ease)}
+  .title:hover em{transform:translateY(-3px) rotate(-2deg)}
+  /* 提问行 hover：整行左移 + 序号变色 */
+  .questions p{transition:transform .4s var(--ease)}
+  .questions p:hover{transform:translateX(8px)}
+  .questions p:hover .q{color:var(--accent)}
+  /* perks 列表 hover */
+  .perks li{transition:background .4s var(--ease),padding-left .4s var(--ease)}
+  .perks li:hover{padding-left:12px}
+  .perks li:hover .n{color:var(--ink)}
+  /* 页脚链接 hover 位移 */
+  .foot-links a{display:inline-block;transition:transform .35s var(--ease),color .35s var(--ease)}
+  .foot-links a:hover{transform:translateX(6px);color:var(--accent)}
+  /* 成员名 hover 变色 */
+  .mcard .nm,.lead-card .name,.elder-card .name{transition:color .35s var(--ease)}
+  .mcard:hover .nm,.lead-card:hover .name{color:var(--accent)}
+
+</style>
+<link rel="stylesheet" href="enhancements.css?v=20260919-qr3" />
+<noscript><style>.intro{display:none!important}.rise,.fade,.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<script defer src="enhancements.js?v=20260919-qr3"></script>
+<link rel="stylesheet" href="motion.css?v=20260919-qr3" />
+<script defer src="motion.js?v=20260919-qr3"></script>
+</head>
+<body>
+
+<!-- 磁吸光标（桌面端；触屏/无 hover 自动隐藏） -->
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor__dot" id="cursorDot" aria-hidden="true"></div>
+
+<!-- 开场加载仪式（米色版 · 城院之窗主题）；无 JS 时由 CSS 隐藏 -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-labelledby="introWord" tabindex="0">
+  <div class="intro__lid intro__lid--top"></div>
+  <div class="intro__lid intro__lid--bot"></div>
+  <div class="entrance-light" aria-hidden="true"></div>
+  <span class="intro__tag">CY GUIDES · 城院文化宣讲队</span>
+  <p class="intro__word" id="introWord">推开<em>城院之窗</em></p>
+  <span class="intro__enter">点击进入 · Enter<small>进入后开启背景音乐，可随时暂停</small></span>
+  <span class="intro__count" id="introCount" aria-hidden="true">00</span>
+</div>
+
+<!-- 右侧圆点导航（桌面端）；JS 生成高亮，移动端隐藏 -->
+<nav class="dotnav" id="dotnav" aria-label="章节导航">
+  <a href="#hero"    data-dot="hero"><span class="dn-label">首页</span><span class="dn-dot"></span></a>
+  <a href="#who"     data-dot="who"><span class="dn-label">我们是谁</span><span class="dn-dot"></span></a>
+  <a href="#window"  data-dot="window"><span class="dn-label">城院之窗</span><span class="dn-dot"></span></a>
+  <a href="#travel"  data-dot="travel"><span class="dn-label">活动风采</span><span class="dn-dot"></span></a>
+  <a href="#members" data-dot="members"><span class="dn-label">成员</span><span class="dn-dot"></span></a>
+  <a href="#join"    data-dot="join"><span class="dn-label">加入我们</span><span class="dn-dot"></span></a>
+</nav>
+
+<header id="header">
+  <div class="wrap nav">
+    <a href="#hero" class="brand fade" style="animation-delay:.2s">
+      <img class="mark" src="images/82e817b3720d341619d7e6f6481fca73.png" alt="城院文化宣讲队队徽">
+      CY&nbsp;Guides<span class="zh">城院文化宣讲队</span>
+    </a>
+    <nav class="links fade" style="animation-delay:.35s">
+      <a href="#who" data-nav="who">我们是谁</a>
+      <a href="#window" data-nav="window">城院之窗</a>
+      <a href="#travel" data-nav="travel">活动</a>
+      <a href="#members" data-nav="members">成员</a>
+      <a href="#join" data-nav="join">加入我们</a>
+    </nav>
+    <button class="music fade" id="music" style="animation-delay:.45s" aria-label="播放背景音乐" aria-pressed="false">
+      <span class="bars"><span></span><span></span><span></span><span></span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero" id="hero">
+  <div class="grid-hint" aria-hidden="true">
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+    <span></span><span></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="wrap">
+    <div class="kicker fade" style="animation-delay:.5s">
+      <span class="num">01</span>
+      <span class="rule"></span>
+      <span>浙大城市学院 · 校党委宣传部指导</span>
+    </div>
+
+    <div class="hero-welcome">
+    <div class="questions">
+      <p class="fade" style="animation-delay:.6s"><span class="q">01</span>你是否有一个成为出色讲解员的梦想?</p>
+      <p class="fade" style="animation-delay:.72s"><span class="q">02</span>是否想去探寻城院快速发展背后的故事?</p>
+      <p class="fade" style="animation-delay:.84s"><span class="q">03</span>是否希望获得提高表达、沟通与组织能力的机会?</p>
+    </div>
+
+
+    <aside class="hero-recruit" aria-label="首屏招新二维码">
+      <a class="qr-live" href="images/recruitment-qr-2026-09-26.png" data-open-qr aria-label="放大首屏 2026 纳新群二维码">
+        <span class="qr-art"><img src="images/recruitment-qr-2026-09-26.png" alt="城院文化宣讲队 2026 纳新群二维码" width="1146" height="1714" /></span>
+      </a>
+      <div class="hero-recruit-copy">
+        <span class="hero-recruit-year">JOIN US · 2026</span>
+        <h2>你的城院故事，<br />从这里开始。</h2>
+        <p>扫码加入纳新群 · 点击可放大</p>
+        <a class="qr-save" href="images/recruitment-qr-2026-09-26.png" download="城院文化宣讲队-2026纳新群.png">保存二维码原图 ↓</a>
+      </div>
+    </aside>
+    </div>
+
+    <a class="voice-seal" href="#join" aria-label="加入宣讲队，让城院故事被听见">
+      <svg viewBox="0 0 160 160" aria-hidden="true"><defs><path id="seal-circle" d="M80 80m-61 0a61 61 0 1 1 122 0a61 61 0 1 1-122 0"/></defs><circle cx="80" cy="80" r="77"/><circle cx="80" cy="80" r="49"/><text><textPath href="#seal-circle" textLength="380">CY GUIDES · 让城院故事被听见 · </textPath></text></svg>
+      <span>你的声音<em>在这里 ↗</em></span>
+    </a>
+    <h1 class="display">
+      <span class="line"><span class="rise" style="animation-delay:.15s">Voices of</span></span>
+      <span class="line"><span class="rise thin" style="animation-delay:.28s">the <em>Campus</em></span></span>
+      <span class="line"><span class="rise" style="animation-delay:.42s">Heritage.</span></span>
+    </h1>
+
+    <div class="hero-lower">
+      <div class="mission fade" style="animation-delay:1s">
+        <p class="zh">加入城院文化宣讲队，<span class="hi">挖掘学校发展的动人故事</span>——体验讲解员从萌新到行家的成长历程。</p>
+        <p class="cap">城院文化宣讲队 · "城院之窗"展厅讲解 · 校园文化传播 · 浙大城市学院</p>
+      </div>
+      <div class="cta-col fade" style="animation-delay:1.15s">
+        <a href="#join" class="cta">
+          加入我们 <span class="en">Join</span>
+          <span class="arrow">↗</span>
+        </a>
+        <span class="cta-note">招募讲解队员 · 无需经验 · 用心即可</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-ind fade" style="animation-delay:1.3s">
+    <span>下滑</span>
+    <span class="track"></span>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<div class="voice-ribbon" aria-label="讲述城院，听见彼此。Your voice belongs here.">
+  <div class="ribbon-track" aria-hidden="true"><span>讲述城院 <i>✳</i> 听见彼此 <i>✳</i> YOUR VOICE BELONGS HERE <i>✳</i> </span><span>讲述城院 <i>✳</i> 听见彼此 <i>✳</i> YOUR VOICE BELONGS HERE <i>✳</i> </span></div>
+  <div class="ribbon-track ribbon-outline" aria-hidden="true"><span>STORIES CONNECT US <i>↗</i> 让故事发生 <i>↗</i> 让声音被听见 <i>↗</i> </span><span>STORIES CONNECT US <i>↗</i> 让故事发生 <i>↗</i> 让声音被听见 <i>↗</i> </span></div>
+</div>
+
+<!-- ══════════ 我们是谁 ══════════ -->
+<section class="sec" id="who">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="title">我们是<em>谁</em></h2>
+      <span class="tag"><span class="num">02</span> Who We Are</span>
+    </div>
+    <div class="who-grid">
+      <div class="col reveal">
+        <p class="drop">城院文化宣讲队是以在校学生为主体，以"城院之窗"展厅为主要服务基地，以讲解校史校情为主要内容，以弘扬城院文化为重要使命的志愿服务队伍。</p>
+        <p>作为由学校党委宣传部直接指导的校级宣讲队，我们主要承担学校"城院之窗"展厅的讲解任务，为到访来宾、校内师生提供优质的讲解服务。同时，宣讲队也是开展学生思想政治教育、展示学生风采的重要平台。</p>
+        <figure class="who-photo">
+          <img src="images/e6e605d9e97207937ffbc2fa4c2cce63.jpg" alt="宣讲队在城院之窗展厅为一群参观者讲解校史">
+          <figcaption>城院之窗 · 讲解现场</figcaption>
+        </figure>
+      </div>
+      <aside class="who-aside reveal" style="transition-delay:.12s">
+        <div class="stat">
+          <div class="big"><em>校级</em> 宣讲队</div>
+          <div class="lbl">由浙大城市学院党委宣传部直接指导</div>
+        </div>
+        <div class="stat">
+          <div class="big">城院<em>之窗</em></div>
+          <div class="lbl">以展厅为主要服务基地 · 讲解校史校情</div>
+        </div>
+        <div class="stat">
+          <div class="big">弘扬<em>文化</em></div>
+          <div class="lbl">以在校学生为主体的志愿服务队伍</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 城院之窗 ══════════ -->
+<section class="sec" id="window">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="title"><em>城院之窗</em>是什么</h2>
+      <span class="tag"><span class="num">03</span> Our Basecamp</span>
+    </div>
+    <div class="window-grid">
+      <div class="window-txt reveal">
+        <p class="lede scroll-story"><span>“城院之窗”展厅是公众了解浙大城市学院</span><span class="story-accent">发展历史、现状以及办学成效</span><span>的重要窗口，也是反映学校文化的重要载体。</span></p>
+        <p class="home">这里，是我们的主场。</p>
+      </div>
+      <!-- 替换:此处放"城院之窗"展厅内景照片 -->
+      <figure class="ph ph-hall reveal" style="transition-delay:.1s" aria-label="城院之窗展厅内景">
+        <img src="images/9c90df87edc607ae8ede7b6e803e80a4.jpg" alt="城院之窗展厅 · 校史讲解现场">
+        <span class="ph-idx">03 / 展厅内景</span>
+        <span class="ph-cap">"城院之窗" · Exhibition Hall</span>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 活动风采 · 幸福团建 ══════════ -->
+<section class="sec" id="travel">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="title">活动<em>风采</em></h2>
+      <span class="tag"><span class="num">04</span> Life Off Duty</span>
+    </div>
+    <div class="travel-head reveal">
+      <div class="en-big">TRAVEL IN <span>SUMMER</span></div>
+      <div class="zh-sub">我们在路上，心在一起</div>
+    </div>
+    <p class="travel-body reveal">这一次，不只是宣讲的激情与掌声，更是山野间的笑声与故事。我们从校园出发，走进风景，也走进彼此。在阳光下交流、在游戏中协作——因为我们相信，只有心更近，脚步才会更稳。下一站，我们依旧携手出发，把声音带给更多的人。<span class="cheer">cheer~</span></p>
+
+    <!-- 团建 / 活动照片 -->
+    <div class="gallery reveal">
+      <figure class="gph g1"><img src="images/a593bdb48681f45d39cda5154146ecbc.jpg" alt="2025年城院文化宣讲队素质拓展班合影"><span class="ph-idx">/ 01</span><span class="ph-cap">素质拓展 · 2025</span></figure>
+      <figure class="gph g2"><img src="images/4e3a7bd58fdb035be84bcd2e382b362e.jpg" alt="全体成员合影"><span class="ph-idx">/ 02</span><span class="ph-cap">大家庭 · Together</span></figure>
+      <figure class="gph g3"><img src="images/640-2.jpg" alt="团建野餐合影"><span class="ph-idx">/ 03</span><span class="ph-cap">出发 · On the road</span></figure>
+      <figure class="gph g4"><img src="images/c546a5b1e51554ffabfc0dbddd15a378.png" alt="团建碰杯"><span class="ph-idx">/ 04</span><span class="ph-cap">笑声</span></figure>
+      <figure class="gph g5"><img src="images/0a1bb9327d8824f2809faa37e0c87292.jpg" alt="微宣讲比赛决赛合影"><span class="ph-idx">/ 05</span><span class="ph-cap">舞台 · On stage</span></figure>
+      <figure class="gph g6"><img src="images/8fd3ef91f8b150314f3c8654cef97c65.jpg" alt="队员白板签名"><span class="ph-idx">/ 06</span><span class="ph-cap">我们 · Signatures</span></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 成员 · 现任 ══════════ -->
+<section class="sec" id="members">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="title">现任<em>负责人</em></h2>
+      <span class="tag"><span class="num">05</span> The Team</span>
+    </div>
+
+    <div class="lead-block">
+      <!-- 替换:此处放队长 李朵 本人照片 -->
+      <article class="lead-card reveal">
+        <div class="face face-a has-img"><img src="images/4b4044d71b1d10dc3e13b44be47c21c1.jpg" alt="队长 李朵">李<span class="role-badge">队长 · CAPTAIN</span></div>
+        <div class="body">
+          <div class="name">李朵</div>
+          <div class="meta">队长 · <span class="cls">新闻2303</span></div>
+          <p class="bio">入队两年，我从主持爱好者变成了经验丰富的讲解员。如果你也想触摸学校发展脉搏，我会带你熟悉展厅、学习表达技巧。期待和大家用年轻视角，让校园历史"活"起来~</p>
+        </div>
+      </article>
+      <!-- 替换:此处放副队长 郑淇心 本人照片 -->
+      <article class="lead-card reveal" style="transition-delay:.12s">
+        <div class="face face-b has-img"><img src="images/a1180d81c5a33217de663171dc7770d8.png" alt="副队长 郑淇心">郑<span class="role-badge">副队长 · VICE</span></div>
+        <div class="body">
+          <div class="name">郑淇心</div>
+          <div class="meta">副队长 · <span class="cls">英语2401</span></div>
+          <p class="bio">因为对宣讲的热爱来到城院文化宣讲队，希望大家能以宣讲为桥，挖掘校史底蕴，传递城院精神!</p>
+        </div>
+      </article>
+      <!-- 指导老师 邓春燕 -->
+      <article class="lead-card reveal" style="transition-delay:.18s">
+        <div class="face face-c has-img"><img src="images/15a8ee9dee50051ee861586996cf159a.jpg" alt="指导老师 邓春燕">邓<span class="role-badge">指导老师 · ADVISOR</span></div>
+        <div class="body">
+          <div class="name">邓春燕</div>
+          <div class="meta">指导老师</div>
+          <p class="bio">作为学生组织的指导老师，我愿与同学们同行，见证每一位讲解员的成长，让城院故事被更多人听见。</p>
+        </div>
+      </article>
+      <!-- 大内总管 李苏豫 -->
+      <article class="lead-card reveal" style="transition-delay:.24s">
+        <div class="face face-d has-img"><img src="images/e1a6f473b31b47c27264ac22fe5a88bf.jpg" alt="大内总管 李苏豫">李<span class="role-badge">大内总管 · STEWARD</span></div>
+        <div class="body">
+          <div class="name">李苏豫</div>
+          <div class="meta">大内总管 · <span class="cls">英语2405</span></div>
+          <p class="bio">统筹队务、打理大小事宜，愿做大家最可靠的后盾，让每一次宣讲都顺利落地。</p>
+        </div>
+      </article>
+    </div>
+  </div>
+
+  <!-- ── 长老团 · 荣誉区 ── -->
+  <div class="elders-wrap">
+    <div class="elders-inner">
+      <div class="sec-head reveal" style="margin-bottom:0">
+        <div>
+          <h2 class="title">长老<em>团</em></h2>
+          <p class="elders-note">宣讲队的引路人 — The Voices Who Paved the Way</p>
+        </div>
+        <span class="tag"><span class="num">✦</span> Our Elders</span>
+      </div>
+      <div class="elders">
+        <!-- 替换:此处放长老 齐锦剑 本人照片 -->
+        <article class="elder-card reveal">
+          <div class="face face-e1 has-img"><img src="images/506f8f2239d303b07a467f3f90e4961c.jpg" alt="长老 齐锦剑">齐<span class="laurel">❦</span></div>
+          <div class="body">
+            <div class="name">齐锦剑<span class="honor">长老 · Elder</span></div>
+            <div class="meta">城院文化宣讲队 · 长老</div>
+            <p class="bio">如果你们想要变得更加自信，拥有出色的表达能力，来这准没错!在这里我们一同进步，一起当超好的朋友。</p>
+          </div>
+        </article>
+        <!-- 替换:此处放副长老 王晨骅 本人照片 -->
+        <article class="elder-card reveal" style="transition-delay:.12s">
+          <div class="face face-e2 has-img"><img src="images/4bba2c0777b105cced8a68868c399395.jpg" alt="副长老 王晨骅">王<span class="laurel">❦</span></div>
+          <div class="body">
+            <div class="name">王晨骅<span class="honor">副长老 · Elder</span></div>
+            <div class="meta">城院文化宣讲队 · 副长老</div>
+            <p class="bio">一路走来，感谢每一次讲解、每一场相遇。愿宣讲队的声音，被更多人听见，也愿你在这里遇见更好的自己。</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 代表队员 ── -->
+  <div class="wrap" style="margin-top:96px">
+    <div class="sec-head reveal">
+      <h2 class="title">代表<em>队员</em></h2>
+      <span class="tag"><span class="num">06</span> Faces &amp; Voices</span>
+    </div>
+    <div class="members">
+      <!-- 替换:每张卡片的圆形头像处可放队员本人照片 -->
+      <article class="mcard reveal">
+        <div class="top"><div class="avatar" style="background:linear-gradient(135deg,#3a4a52,#26343a)">陈</div>
+          <div class="who"><div class="nm">陈阳</div><div class="cl">电科2401</div></div></div>
+        <p class="quote">欢迎加入宣讲队大家庭，我们一起讲述城院故事。</p>
+        <span class="en-tag">Member / 01</span>
+      </article>
+      <article class="mcard reveal" style="transition-delay:.12s">
+        <div class="top"><div class="avatar" style="background:linear-gradient(135deg,#7a6a3a,#4a3f22)">夏</div>
+          <div class="who"><div class="nm">夏菽蔓</div><div class="cl">英语2401</div></div></div>
+        <p class="quote">The world is my oyster. 知不足而奋进，望远山而前行。宣讲队锻炼了表达，也收获了不一样的体验。</p>
+        <span class="en-tag">Member / 02</span>
+      </article>
+      <article class="mcard reveal">
+        <div class="top"><div class="avatar" style="background:linear-gradient(135deg,#4a5a4a,#2a362a)">陈</div>
+          <div class="who"><div class="nm">陈子晨</div><div class="cl">财管2404</div></div></div>
+        <p class="quote">致力于探索未曾探索的领域，对新事物充满好奇，非常喜欢宣讲队这个大家庭!</p>
+        <span class="en-tag">Member / 03</span>
+      </article>
+      <article class="mcard reveal" style="transition-delay:.06s">
+        <div class="top"><div class="avatar" style="background:linear-gradient(135deg,#b0523a,#7a2e1e)">金</div>
+          <div class="who"><div class="nm">金欣瑶</div><div class="cl">金融2402</div></div></div>
+        <p class="quote">从大一"想练表达"的初心，到能独立完成"城院之窗"讲解，解锁了"公开说话不紧张"，更收获一群一起改稿、互相打气的好朋友。</p>
+        <span class="en-tag">Member / 04</span>
+      </article>
+      <article class="mcard reveal" style="transition-delay:.12s">
+        <div class="top"><div class="avatar" style="background:linear-gradient(135deg,#5a4a6a,#342a42)">陶</div>
+          <div class="who"><div class="nm">陶睿</div><div class="cl">法学2404</div></div></div>
+        <p class="quote">这里有一群喜欢倾听与讲述的朋友，用故事串联时光，让温暖延续。</p>
+        <span class="en-tag">Member / 05</span>
+      </article>
+      <article class="mcard reveal" style="transition-delay:.06s">
+        <div class="top"><div class="avatar" style="background:linear-gradient(135deg,#6a5a3a,#413522)">王</div>
+          <div class="who"><div class="nm">王学志</div><div class="cl">数字经济2401</div></div></div>
+        <p class="quote">热爱生活，喜欢演讲。期待在宣讲队与你相遇。</p>
+        <span class="en-tag">Member / 07</span>
+      </article>
+      <article class="mcard reveal" style="transition-delay:.12s">
+        <div class="top"><div class="avatar" style="background:linear-gradient(135deg,#c8402e,#5a5a6a)">张</div>
+          <div class="who"><div class="nm">张鼎智</div><div class="cl">电信2401</div></div></div>
+        <p class="quote">希望大家在宣讲队埋下对表达的热爱，变成更积极阳光、热爱生活的自己!</p>
+        <span class="en-tag">Member / 08</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 加入我们 ══════════ -->
+<section class="sec" id="join">
+  <div class="join-halo" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 class="title">加入<em>我们</em></h2>
+      <span class="tag"><span class="num">07</span> Join Us</span>
+    </div>
+    <p class="final-invitation reveal">下一段城院故事，<em>由你讲述。</em></p>
+    <div class="join-grid">
+      <div class="join-txt reveal">
+        <p class="lede">我们正在招募新一届<span class="hi">讲解队员</span>——加入宣讲队，你将在"城院之窗"展厅讲述城院文化与城院故事，并收获：</p>
+        <ul class="perks">
+          <li><span class="n">01</span><span class="t">表达能力、演讲能力和形象礼仪的专业讲解培训。</span></li>
+          <li><span class="n">02</span><span class="t">定期外出学习调研，与兄弟高校及专业机构志愿服务团队交流学习的机会。</span></li>
+          <li><span class="n">03</span><span class="t">一群志同道合、共同进步的朋友。</span></li>
+          <li class="perk-hi"><span class="n">04</span><span class="t">加入即可获得<b>丰富的素质分</b>以及<b>志愿时长奖励</b>。</span></li>
+        </ul>
+        <p class="join-oneliner">我们在城院文化宣讲队等你到来!</p>
+      </div>
+      <div class="qr-col reveal" style="transition-delay:.12s">
+        <a class="qr qr-live" href="images/recruitment-qr-2026-09-26.png" data-open-qr aria-label="放大 2026 纳新群二维码">
+          <span class="qr-art"><img src="images/recruitment-qr-2026-09-26.png" alt="城院文化宣讲队 2026 纳新群二维码" width="1146" height="1714" /></span>
+        </a>
+        <div class="qr-label">扫码进入 · <b>2026 纳新群</b></div>
+        <p class="qr-help">点击二维码可放大；手机可保存原图，<br />再到微信扫一扫中从相册识别。</p>
+        <a class="qr-save" href="images/recruitment-qr-2026-09-26.png" download="城院文化宣讲队-2026纳新群.png">保存二维码原图 ↓</a>
+        <p class="qr-expiry" data-expiry>此二维码有效至 <time datetime="2026-09-26">2026 年 9 月 26 日</time></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ 页脚 ══════════ -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand">Voices of the <em>Heritage</em>.</div>
+        <div class="foot-zh">城院文化宣讲队 · 浙大城市学院 · "城院之窗"展厅讲解</div>
+      </div>
+      <nav class="foot-links">
+        <a href="#who">我们是谁</a>
+        <a href="#window">城院之窗</a>
+        <a href="#travel">活动风采</a>
+        <a href="#members">成员</a>
+        <a href="#join">加入我们</a>
+        <!-- 替换:此处可放公众号 / 联系方式 -->
+        <span>社媒 / 联系方式（待补充）</span>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>CHENGYUAN CULTURAL GUIDES · CY GUIDES</span>
+      <span>© 2026 城院文化宣讲队 · 校党委宣传部指导</span>
+    </div>
+    <div class="foot-credit"><span class="by">Designed by top / 二氧化碳</span>背景音乐 “Inspired” by Kevin MacLeod (incompetech.com)，授权 CC BY 4.0</div>
+  </div>
+</footer>
+
+<dialog class="qr-dialog" id="qr-dialog" aria-labelledby="qr-title">
+  <button class="qr-close" type="button" aria-label="关闭二维码弹窗" autofocus>×</button>
+  <p class="qr-eyebrow">CY GUIDES · RECRUITMENT 2026</p>
+  <h2 id="qr-title">欢迎加入，<em>宣讲队。</em></h2>
+  <p class="qr-help">城院文化宣讲队 2026 纳新群</p>
+  <span class="qr-art"><img src="images/recruitment-qr-2026-09-26.png" alt="城院文化宣讲队 2026 纳新群二维码" width="1146" height="1714" /></span>
+  <p class="qr-help">用微信扫一扫，或保存原图后从相册识别。</p>
+  <a class="qr-save" href="images/recruitment-qr-2026-09-26.png" download="城院文化宣讲队-2026纳新群.png">保存二维码原图 ↓</a>
+  <a class="qr-original" href="images/recruitment-qr-2026-09-26.png" target="_blank" rel="noopener">查看原图 / 长按保存</a>
+  <p class="qr-expiry" data-expiry>此二维码有效至 2026 年 9 月 26 日</p>
+</dialog>
+<p class="sr-only" id="music-status" role="status"></p>
+
+<script>
+  /* ══════════ 动效控制器（GSAP/ScrollTrigger 未加载时全部安全降级） ══════════ */
+  (function(){
+    const root=document.documentElement;
+    const prefersReduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // 动态判断（GSAP/ScrollTrigger 由 defer 脚本加载，可能晚于本 IIFE 求值；用函数避免过早锁定为 false）
+    const hasGSAP=()=>typeof window.gsap!=="undefined";
+    const hasST=()=>hasGSAP()&&typeof window.ScrollTrigger!=="undefined";
+
+    // 减弱动效 → 立即标记（这是稳定判断）；GSAP 是否就绪的判断延到 initFX（defer 脚本此刻可能未加载完，过早判 no-fx 会误隐藏开场层）
+    if(prefersReduce){ root.classList.add("reduce"); }
+
+    if(hasST()) gsap.registerPlugin(ScrollTrigger);
+
+    /* —— 逐字拆分工具：把元素文本按字符拆成 <span class="ch">（保留 <em> 强调） —— */
+    function splitChars(el){
+      const chars=[];
+      el.classList.add("word-anim");
+      const label=el.textContent.trim().replace(/\s+/g," ");
+      const isHeading=/^H[1-6]$/.test(el.tagName);
+      if(isHeading) el.setAttribute("aria-label",label);
+      else el.removeAttribute("aria-label");
+      const walk=(node,parent)=>{
+        [...node.childNodes].forEach(n=>{
+          if(n.nodeType===3){ // 文本
+            const frag=document.createDocumentFragment();
+            [...n.textContent].forEach(c=>{
+              if(c===" "){ frag.appendChild(document.createTextNode(" ")); return; }
+              const s=document.createElement("span");
+              s.className="ch";s.textContent=c;s.setAttribute("aria-hidden","true");frag.appendChild(s);chars.push(s);
+            });
+            parent.replaceChild(frag,n);
+          }else if(n.nodeType===1){ walk(n,n); }
+        });
+      };
+      walk(el,el);
+      if(!isHeading){
+        const readable=document.createElement("span");
+        readable.className="sr-only"; readable.textContent=label; el.appendChild(readable);
+      }
+      return chars;
+    }
+
+    // 锚点使用浏览器原生滚动；不接管滚轮或触控板。
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener("click",e=>{
+        const id=a.getAttribute("href");
+        if(id.length<2) return;
+        const t=document.querySelector(id);
+        if(!t) return;
+        e.preventDefault();
+        t.scrollIntoView({behavior:prefersReduce?"instant":"smooth"});
+      });
+    });
+
+    /* —— 开场加载仪式 —— */
+    function revealHero(){ document.body.classList.add("loaded"); }
+    function runIntro(){
+      const intro=document.getElementById("intro");
+      if(!intro){ revealHero(); return; }
+      document.body.classList.add("intro-pending");
+      const pageRegions=[...document.body.children].filter(el=>!["intro","cursor","cursorDot"].includes(el.id)&&!["SCRIPT","STYLE"].includes(el.tagName));
+      pageRegions.forEach(el=>{ el.inert=true; });
+      const countEl=document.getElementById("introCount");
+      const wordEl=document.getElementById("introWord");
+      // 逐字浮现（纯 CSS 过渡，不依赖 GSAP，避免 CDN 时序问题导致开场卡住/跳过）
+      const chars=splitChars(wordEl);
+      chars.forEach((s,i)=>{ s.style.opacity="0"; s.style.transform="translateY(.6em)";
+        s.style.transition="opacity .5s var(--ease) "+(i*0.045)+"s, transform .5s var(--ease) "+(i*0.045)+"s"; });
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{ chars.forEach(s=>{ s.style.opacity="1"; s.style.transform="none"; }); }));
+
+      // 计数 00 → 100（纯 setInterval）
+      let v=0;
+      const countTimer=setInterval(()=>{
+        v+=4; if(v>=100){ v=100; clearInterval(countTimer); intro.classList.add("ready"); intro.focus({preventScroll:true}); }
+        countEl.textContent=String(v).padStart(2,"0");
+      },42);
+
+      // 进入：点击/回车 → 开音乐 + 拉幕。这一次手势同时满足浏览器自动播放策略
+      let entered=false;
+      function enter(){
+        if(entered) return; entered=true;
+        clearInterval(countTimer);
+        if(typeof window.__playBgm==="function") window.__playBgm();
+        revealHero();
+        intro.classList.add("done");                 // CSS 负责拉幕+淡出动画
+        setTimeout(()=>{
+          intro.style.display="none";
+          document.body.classList.remove("intro-pending");
+          pageRegions.forEach(el=>{ el.inert=false; });
+          document.getElementById("music").focus({preventScroll:true});
+          if(hasST()) ScrollTrigger.refresh();
+        },prefersReduce?0:1250);
+      }
+      // 仅当计数跑完(.ready)后点击才进入，避免加载瞬间的误触发把开场直接跳过
+      intro.addEventListener("click",()=>{ if(intro.classList.contains("ready")) enter(); });
+      intro.style.cursor="pointer";
+      intro.setAttribute("tabindex","0");
+      intro.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&intro.classList.contains("ready")){ e.preventDefault(); enter(); } });
+      // 点击或回车才进入，确保这一次真实用户手势能同时启动音乐。
+      intro.addEventListener("keydown",e=>{ if(e.key==="Tab"){ e.preventDefault(); intro.focus(); } });
+    }
+
+    /* —— 章节标题逐字入场（Hero 大标题保留其原有 .rise 逐行动画，此处不动） —— */
+    function setupTitles(){
+      if(!hasGSAP()||prefersReduce) return;
+      // 各章节 h2.title：进入视口触发逐字浮现
+      document.querySelectorAll("section .sec-head .title").forEach(t=>{
+        t.classList.add("anim-title");
+        const chars=splitChars(t);
+        gsap.set(chars,{opacity:0,y:"0.6em",rotationX:-85,transformPerspective:650});
+        if(hasST()){
+          ScrollTrigger.create({
+            trigger:t,start:"top 85%",
+            onEnter:()=>gsap.to(chars,{opacity:1,y:0,rotationX:0,duration:.8,stagger:.07,ease:"power3.out"}),
+            onLeaveBack:()=>gsap.to(chars,{opacity:0,y:"0.6em",rotationX:-85,duration:.3,stagger:.01,ease:"power2.in"})
+          });
+        }else{
+          gsap.to(chars,{opacity:1,y:0,rotationX:0,duration:.8,stagger:.07,ease:"power3.out"});
+        }
+      });
+    }
+
+    /* —— 右侧圆点导航：显示 + 高亮跟随 —— */
+    function setupDotNav(){
+      const dotnav=document.getElementById("dotnav");
+      if(!dotnav) return;
+      const links=[...dotnav.querySelectorAll("a[data-dot]")];
+      const secs=links.map(a=>document.getElementById(a.dataset.dot)).filter(Boolean);
+      const io=new IntersectionObserver(es=>{
+        es.forEach(e=>{ if(e.isIntersecting){
+          links.forEach(a=>a.classList.toggle("active",a.dataset.dot===e.target.id));
+        }});
+      },{rootMargin:"-45% 0px -50% 0px",threshold:0});
+      secs.forEach(s=>io.observe(s));
+      // 滚动一点后淡入
+      const show=()=>dotnav.classList.toggle("on",window.scrollY>window.innerHeight*.5);
+      show(); window.addEventListener("scroll",show,{passive:true});
+    }
+
+    /* —— 磁吸光标 —— */
+    function setupCursor(){
+      const ring=document.getElementById("cursor"),dot=document.getElementById("cursorDot");
+      const fine=window.matchMedia("(hover:hover) and (pointer:fine)").matches;
+      if(!ring||!dot||!fine){ root.classList.add("no-cursor-fx"); return; }
+      root.classList.add("cursor-on");
+      let mx=innerWidth/2,my=innerHeight/2,rx=mx,ry=my;
+      addEventListener("mousemove",e=>{ mx=e.clientX;my=e.clientY;
+        dot.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`; },{passive:true});
+      (function loop(){ rx+=(mx-rx)*.18; ry+=(my-ry)*.18;
+        ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
+      const hot='a,button,.cta,.mcard,.gph,.lead-card,.elder-card,.who-photo,.qr,#music,.dotnav a';
+      document.querySelectorAll(hot).forEach(el=>{
+        el.addEventListener("mouseenter",()=>ring.classList.add("is-hover"));
+        el.addEventListener("mouseleave",()=>ring.classList.remove("is-hover"));
+      });
+    }
+
+    /* —— 图片滚动视差（展厅 + 团建大图 + who-photo） —— */
+    function setupParallax(){
+      if(!hasST()||prefersReduce) return;
+      document.querySelectorAll(".ph-hall img,.gph img").forEach((img,index)=>{
+        const distance=matchMedia("(pointer:coarse)").matches?3:6;
+        const direction=index%2?-1:1;
+        img.classList.add("parallax-ready");
+        gsap.fromTo(img,{yPercent:-distance*direction},{yPercent:distance*direction,ease:"none",
+          scrollTrigger:{trigger:img.closest("figure")||img,start:"top bottom",end:"bottom top",scrub:true}});
+      });
+    }
+
+    /* —— who 大字 stat 翻滚入场 —— */
+    function setupStats(){
+      if(!hasGSAP()||prefersReduce) return;
+      document.querySelectorAll(".who-aside .stat .big").forEach(el=>{
+        const chars=splitChars(el);
+        gsap.set(chars,{yPercent:110,opacity:0});
+        const play=()=>gsap.to(chars,{yPercent:0,opacity:1,duration:.7,stagger:.04,ease:"power4.out"});
+        if(hasST()) ScrollTrigger.create({trigger:el,start:"top 88%",
+          onEnter:play,
+          onLeaveBack:()=>gsap.to(chars,{yPercent:110,opacity:0,duration:.3,ease:"power2.in"})
+        }); else play();
+      });
+    }
+
+    /* —— Hero 大标题鼠标 3D 倾斜 —— */
+    function setupTilt(){
+      const d=document.querySelector(".hero .display");
+      if(!d||prefersReduce||!window.matchMedia("(hover:hover)").matches) return;
+      d.style.transformStyle="preserve-3d";d.style.willChange="transform";
+      const hero=document.querySelector(".hero");
+      hero.addEventListener("mousemove",e=>{
+        const r=hero.getBoundingClientRect();
+        const px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+        d.style.transform=`perspective(900px) rotateY(${px*6}deg) rotateX(${-py*5}deg)`;
+      },{passive:true});
+      hero.addEventListener("mouseleave",()=>{ d.style.transform="perspective(900px) rotateY(0) rotateX(0)"; });
+    }
+
+    /* —— 卡片 3D 磁吸倾斜 + CTA 磁吸 —— */
+    function setupMagnet(){
+      if(prefersReduce||!window.matchMedia("(hover:hover)").matches) return;
+      document.querySelectorAll(".lead-card,.elder-card").forEach(card=>{
+        card.style.transition="transform .3s var(--ease)";card.style.willChange="transform";
+        card.addEventListener("mousemove",e=>{
+          const r=card.getBoundingClientRect();
+          const px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+          card.style.transform=`perspective(800px) rotateY(${px*7}deg) rotateX(${-py*7}deg) translateY(-4px)`;
+        });
+        card.addEventListener("mouseleave",()=>card.style.transform="perspective(800px) rotateY(0) rotateX(0) translateY(0)");
+      });
+      document.querySelectorAll(".cta,#music").forEach(btn=>{
+        btn.style.transition="transform .35s var(--ease)";btn.style.willChange="transform";
+        btn.addEventListener("mousemove",e=>{
+          const r=btn.getBoundingClientRect();
+          btn.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.3}px,${(e.clientY-r.top-r.height/2)*.4}px)`;
+        });
+        btn.addEventListener("mouseleave",()=>btn.style.transform="translate(0,0)");
+      });
+    }
+
+    /* —— 图片遮罩揭示（进场从下往上揭开） —— */
+    function setupReveal(){
+      if(!hasST()||prefersReduce) return;
+      document.querySelectorAll(".ph-hall,.who-photo").forEach(fig=>{
+        gsap.fromTo(fig,{clipPath:"inset(100% 0 0 0)"},{clipPath:"inset(0% 0 0 0)",duration:1,ease:"power3.out",
+          scrollTrigger:{trigger:fig,start:"top 88%"}});
+      });
+    }
+
+    /* —— 编排：先建好标题动画与圆点导航，再跑开场仪式 —— */
+    // 等 GSAP 真正就绪再初始化（defer 脚本不保证在 window.load 前执行完，直接跑会误判 hasGSAP()=false 而跳过开场）
+    function initFX(){
+      if(hasST()) gsap.registerPlugin(ScrollTrigger);
+      // 此刻已过 boot 的 GSAP 等待窗口，可正确标记降级/就绪（.fx-ready 让隐藏的逐字标题显示）
+      if(hasGSAP()&&!prefersReduce) root.classList.add("fx-ready");
+      else if(!prefersReduce) root.classList.add("no-fx");
+      setupCursor(); setupTitles(); setupStats(); setupParallax();
+      setupReveal(); setupMagnet(); setupTilt(); setupDotNav();
+      runIntro();
+      // 字体加载完成后刷新触发位置，不提前把未到达章节的逐字动画置为结束状态。
+      if(hasST()) document.fonts.ready.then(()=>ScrollTrigger.refresh());
+    }
+
+    // 启动：轮询等待 GSAP 加载完成（最多 ~5s），确保开场仪式与动效正常初始化；超时则以无-GSAP 降级方式启动
+    (function boot(){
+      let waited=0;
+      function ready(){
+        if(typeof window.gsap!=="undefined" || prefersReduce || waited>=5000){ initFX(); return; }
+        waited+=50; setTimeout(ready,50);
+      }
+      if(document.readyState==="complete") ready();
+      else window.addEventListener("load",ready);
+    })();
+  })();
+</script>
+
+<script>
+  // Hero 入场由点击进入后添加 .loaded 触发，不再提前播放完毕。
+
+  // 音乐沿用原版：点击进入的同一次手势开始播放，右上角按钮可随时关闭。
+  // 使用方法：把一首 mp3 放到同目录 music/ 文件夹里、命名为 bgm.mp3 即可自动生效。
+  const btn=document.getElementById("music");
+  let playing=false;
+  const a=new Audio("music/bgm.mp3");   // 本地曲目，替换 music/bgm.mp3 即可换歌
+  a.id="bgm"; a.preload="none"; document.body.appendChild(a);
+  a.loop=true;
+  a.volume=0;                            // 从 0 起，播放时缓入
+  const TARGET_VOL=0.55;
+  let fadeTimer=null;
+  function fadeTo(target){
+    clearInterval(fadeTimer);
+    fadeTimer=setInterval(()=>{
+      const step=0.04;
+      if(Math.abs(a.volume-target)<=step){ a.volume=target; clearInterval(fadeTimer); if(target===0) a.pause(); }
+      else{ a.volume+= a.volume<target ? step : -step; }
+    },40);
+  }
+  function startMusic(){
+    if(playing) return;
+    return a.play().then(()=>{
+      playing=true;
+      btn.classList.add("on");
+      btn.setAttribute("aria-pressed","true");
+      btn.setAttribute("aria-label","暂停背景音乐");
+      document.getElementById("music-status").textContent="";
+      fadeTo(TARGET_VOL);
+    });
+  }
+  function stopMusic(){
+    playing=false;
+    btn.classList.remove("on");
+    btn.setAttribute("aria-pressed","false");
+    btn.setAttribute("aria-label","播放背景音乐");
+    fadeTo(0);
+  }
+  a.addEventListener("pause",()=>{
+    playing=false;
+    btn.classList.remove("on");
+    btn.setAttribute("aria-pressed","false");
+    btn.setAttribute("aria-label","播放背景音乐");
+  });
+  let userStopped=false;
+  btn.addEventListener("click",()=>{
+    if(playing){ userStopped=true; stopMusic(); }
+    else { userStopped=false; const p=startMusic(); if(p) p.catch(()=>{}); }
+  });
+
+  // —— 暴露给开场仪式：用户点击“进入”时，把那一次手势用来开音乐（满足浏览器自动播放策略） ——
+  window.__playBgm=function(){
+    if(userStopped || playing) return;
+    const p=startMusic();
+    if(p) p.then(()=>{ console.log("[音乐] 开场点击进入 → 播放成功 ✓"); })
+           .catch(err=>{ document.getElementById("music-status").textContent="背景音乐暂时无法播放，可点击右上角音乐按钮重试。"; console.warn("[音乐] 开场点击后 play() 仍被拒:",err&&err.name); });
+  };
+
+  // —— 降级：万一开场仪式被跳过（无GSAP/减弱动效/异常），仍在首次交互时开音乐 ——
+  const KICK_EVENTS=["pointerdown","touchstart","click","keydown","scroll","wheel"];
+  let kickBound=false;
+  function kick(){
+    if(userStopped || playing){ unbindKick(); return; }
+    const p=startMusic();
+    if(p) p.then(()=>unbindKick()).catch(()=>{});
+  }
+  function bindKick(){ if(kickBound)return; kickBound=true; KICK_EVENTS.forEach(ev=>document.addEventListener(ev,kick,{capture:true,passive:true})); }
+  function unbindKick(){ if(!kickBound)return; kickBound=false; KICK_EVENTS.forEach(ev=>document.removeEventListener(ev,kick,{capture:true})); }
+  // 只有在开场层不存在/已被隐藏时才启用降级监听（开场存在时由点击驱动）
+  window.addEventListener("load",()=>{
+    setTimeout(()=>{
+      const intro=document.getElementById("intro");
+      const introGone=!intro || intro.style.display==="none" || getComputedStyle(intro).display==="none";
+      if(introGone && !playing && !userStopped) bindKick();
+    },300);
+  });
+
+  // 滚动淡入（进出都切换，来回滚动可重播）
+  const io=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ e.target.classList.toggle("in", e.isIntersecting); });
+  },{threshold:.15});
+  document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+
+  // 顶栏滚动收缩
+  const header=document.getElementById("header");
+  const onScroll=()=>{ header.classList.toggle("shrunk", window.scrollY>60); };
+  onScroll();
+  window.addEventListener("scroll",onScroll,{passive:true});
+
+  // 导航高亮：观测各 section，当前进入视口的高亮对应链接
+  const navLinks=[...document.querySelectorAll('nav.links a[data-nav]')];
+  const sections=navLinks.map(a=>document.getElementById(a.dataset.nav)).filter(Boolean);
+  const navIO=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        const id=e.target.id;
+        navLinks.forEach(a=>a.classList.toggle('active', a.dataset.nav===id));
+      }
+    });
+  },{rootMargin:"-45% 0px -50% 0px",threshold:0});
+  sections.forEach(s=>navIO.observe(s));
+</script>
+</body>
+</html>
